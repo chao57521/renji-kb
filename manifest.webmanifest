@@ -1,0 +1,17 @@
+{
+  "name": "人纪经方 · 知识库",
+  "short_name": "人纪经方",
+  "description": "倪海厦人纪经方知识库：伤寒论、金匮要略、经方、医案、原声判语与课程索引",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eee1",
+  "theme_color": "#1c2e28",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

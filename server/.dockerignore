@@ -1,0 +1,9 @@
+# 本地机密与运行期产物，不进构建上下文
+ADMIN_PASSWORD.txt
+backups/
+db/*.sqlite-wal
+db/*.sqlite-shm
+__pycache__/
+*.pyc
+.DS_Store
+README.md
