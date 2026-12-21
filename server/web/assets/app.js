@@ -491,6 +491,7 @@
       ['方', 'gold', '经方集', (st.formulas || 314) + ' 首 · ' + (st.formulaGroups || 19) + ' 类', '按解表、清热、温里、补益等 19 类归方；含组成、原方剂量、临床参考、方义与条文·医案互链。', '#/formulas'],
       ['案', 'blue', '医案库', (st.structuredCases || 1257) + ' + ' + (st.narrativeCases || 243) + ' 例', '1257 例结构化医案（诊断/病机/方药/结果）+ 243 例分类叙事医案，可按病类、方剂检索。', '#/cases'],
       ['课', 'jade', '视频课', (st.episodes || 117) + ' 集 · ' + (st.books || 6) + ' 部', '人纪六部 117 集，19,294 条逐句原声判语精确到秒，点击即可回放倪师原话。', '#/videos'],
+      ['析', '', '辨证分析', '症状 → 方证 · 配伍 · 依据', '输入症状，按六经八纲辨析病机，推演方证与中药配伍思路、配伍结果，并附条文 · 倪师解读 · 医案依据。', '#/analyze'],
       ['学', '', '学习中心', '背诵 · 自测 · 进度', '条文挖空闪卡、方剂闪卡、十题自测（条文填空 / 组成归属 / 六经归属 / 医案用方 / 主治），进度保存在本机。', '#/learn']
     ].map(function (m) {
       return '<a class="card card-hover module-card" href="' + m[5] + '">' +
@@ -520,7 +521,7 @@
           '<div class="hero-quote">「中医很简单，就是阴阳气血。你搞懂了，一通百通。」—— 倪海厦</div>' +
         '</div><div class="hero-seal">人纪<br>经方</div></div>' +
         '<form class="hero-search" id="hero-search-form" autocomplete="off"><input id="hero-search-input" type="search" placeholder="' + heroPh + '"><button class="btn btn-primary" type="submit">开始检索</button></form>' +
-        '<div class="hero-sugg"><span>试试：</span><a href="#/search?q=小柴胡汤">小柴胡汤</a><a href="#/search?q=太阳病">太阳病</a><a href="#/search?q=失眠">失眠</a><a href="#/search?q=乳癌">乳癌</a><a href="#/search?q=附子">附子</a></div>' +
+        '<div class="hero-sugg"><span>试试：</span><a href="#/analyze">辨证分析</a><a href="#/search?q=小柴胡汤">小柴胡汤</a><a href="#/search?q=太阳病">太阳病</a><a href="#/search?q=失眠">失眠</a><a href="#/search?q=乳癌">乳癌</a><a href="#/search?q=附子">附子</a></div>' +
         '<div class="hero-stats">' +
           '<div class="hs-item"><div class="hs-num">' + (st.shClauses || 398) + '</div><div class="hs-label"><b>伤寒论</b>条文</div></div>' +
           '<div class="hs-item"><div class="hs-num">' + (st.jgClauses || 408) + '</div><div class="hs-label"><b>金匮要略</b>条文</div></div>' +
@@ -1812,7 +1813,7 @@
      ------------------------------------------------------------ */
   var NAV = [
     { group: '研习', items: [['home', '总', '总览', '#/', ''], ['shanghan', '伤', '伤寒论', '#/shanghan', '398'], ['jingui', '金', '金匮要略', '#/jingui', '408'], ['formulas', '方', '经方集', '#/formulas', '314'], ['cases', '案', '医案库', '#/cases', '1500'], ['videos', '课', '视频课', '#/videos', '117']] },
-    { group: '工具', items: [['learn', '学', '学习中心', '#/learn', ''], ['search', '搜', '全局搜索', '#/search', ''], ['about', '源', '关于与来源', '#/about', '']] }
+    { group: '工具', items: [['analyze', '析', '辨证分析', '#/analyze', ''], ['learn', '学', '学习中心', '#/learn', ''], ['search', '搜', '全局搜索', '#/search', ''], ['about', '源', '关于与来源', '#/about', '']] }
   ];
   function buildNav() {
     var nav = $('#main-nav'); if (!nav) return;
@@ -1825,7 +1826,7 @@
   function setActiveNav(key) {
     $$('#main-nav .nav-item').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === key); });
   }
-  var TITLES = { home: '总览', shanghan: '伤寒论', jingui: '金匮要略', formulas: '经方集', formula: '经方详情', cases: '医案库', case: '医案详情', videos: '视频课', learn: '学习中心', search: '全局搜索', about: '关于与来源' };
+  var TITLES = { home: '总览', shanghan: '伤寒论', jingui: '金匮要略', formulas: '经方集', formula: '经方详情', cases: '医案库', case: '医案详情', videos: '视频课', analyze: '辨证分析', learn: '学习中心', search: '全局搜索', about: '关于与来源' };
   function parseRoute() {
     var h = location.hash || '#/';
     h = h.replace(/^#\/?/, '');
@@ -1851,6 +1852,7 @@
       case 'cases': html = renderCasesPage(q); break;
       case 'case': html = renderCaseDetail(seg[1] || '', seg[2] || ''); break;
       case 'videos': html = renderVideos(q); break;
+      case 'analyze': html = (window.RenjiAnalyzer ? window.RenjiAnalyzer.render() : '<div class="empty" style="padding:40px">辨证分析模块加载失败，请刷新重试。</div>'); break;
       case 'learn': html = renderLearn(q); break;
       case 'search': html = renderSearch(q); break;
       case 'about': html = renderAbout(); break;
@@ -1912,6 +1914,9 @@
         }
         bindQuoteTools();
         if (PS.videos && PS.videos.epNo) fillEpQuotes();
+        break;
+      case 'analyze':
+        if (window.RenjiAnalyzer) window.RenjiAnalyzer.init(seg, q);
         break;
       case 'learn':
         initLearn();
